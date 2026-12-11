@@ -22,28 +22,41 @@
             android:layout_marginBottom="20dp"
             android:textColor="@color/yellow"/>
 
-        <!-- Question 1 -->
+        <!-- Five-minute timer -->
+        <TextView
+            android:id="@+id/timerTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Time: 15:00"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="@color/yellow"
+            android:gravity="center"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Question -->
         <TextView
             android:id="@+id/questionTV"
-            android:layout_width="374dp"
-            android:layout_height="117dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="117dp"
             android:text="@string/earth"
             android:textColor="@color/yellow"
-            android:textSize="35sp" />
+            android:textSize="35sp"/>
 
         <Button
+            android:id="@+id/True"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/true_BTN"
-            android:id="@+id/True"
-            android:textSize="40dp"/>
+            android:textSize="40sp"/>
 
         <Button
+            android:id="@+id/False"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/false_BTN"
-            android:id="@+id/False"
-            android:textSize="40dp"/>
+            android:textSize="40sp"/>
 
         <Button
             android:id="@+id/submitBTN"
@@ -53,7 +66,7 @@
             android:text="@string/next_Q"
             android:textSize="40sp"
             android:backgroundTint="@color/black"
-            android:textColor="@color/yellow" />
+            android:textColor="@color/yellow"/>
 
         <Button
             android:id="@+id/hintBTN"

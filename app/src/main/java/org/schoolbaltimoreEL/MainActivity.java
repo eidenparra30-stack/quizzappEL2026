@@ -3,16 +3,21 @@ package org.schoolbaltimoreEL;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_SCORE = "USER_SCORE";
     private Boolean selectedAnswer = null;
     private int score = 0;
+
     Question q1;
     Question q2;
     Question q3;
@@ -25,7 +30,6 @@ public class MainActivity extends AppCompatActivity {
     Question q10;
 
     Question[] tenQuestions;
-
     int currentQuestion = 0;
 
     TextView questionTV;
@@ -34,12 +38,19 @@ public class MainActivity extends AppCompatActivity {
     Button submitBTN;
     Button HintBTN;
 
+    // Timer
+    TextView timerTV;
+    CountDownTimer timer;
+    boolean timerStarted = false;
+
+    // File Storage
+    String previousAnswers = "";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Initialize question prompt and correct answer
         q1 = new Question(getString(R.string.earth),true, "https://science.nasa.gov/solar-system/");
         q2 = new Question(getString(R.string.triangle),false,"https://www.mathsisfun.com/triangle.html");
         q3 = new Question(getString(R.string.Water),true, "https://www.usgs.gov/special-topics/water-science-school");
@@ -51,82 +62,171 @@ public class MainActivity extends AppCompatActivity {
         q9 = new Question(getString(R.string.Basketball),false, "https://www.britannica.com/sports/basketball");
         q10 = new Question(getString(R.string.Pacific),true,"https://oceanservice.noaa.gov/facts/biggestocean.html");
 
-        //Initialize my array
-        tenQuestions = new Question[] {q1, q2, q3, q4, q5, q6, q7, q8, q9, q10};
+        tenQuestions = new Question[] {q1,q2,q3,q4,q5,q6,q7,q8,q9,q10};
 
         questionTV = findViewById(R.id.questionTV);
         trueBTN = findViewById(R.id.True);
         falseBTN = findViewById(R.id.False);
         submitBTN = findViewById(R.id.submitBTN);
         HintBTN = findViewById(R.id.hintBTN);
+        timerTV = findViewById(R.id.timerTV);
 
-
-        // Show first question
         displayCurrentQuestion();
 
         trueBTN.setOnClickListener(v -> {
+
+            if (!timerStarted) {
+                timerStarted = true;
+                startTimer();
+            }
+
             selectedAnswer = true;
-            Toast.makeText(this, R.string.selected_true, Toast.LENGTH_SHORT).show();
+
+            // Show if the answer is correct or wrong
+            if (selectedAnswer.equals(tenQuestions[currentQuestion].getCorrectAnswer())) {
+                Toast.makeText(this,R.string.correct_toast,Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this,R.string.wrong_toast,Toast.LENGTH_SHORT).show();
+            }
         });
 
         falseBTN.setOnClickListener(v -> {
+
+            if (!timerStarted) {
+                timerStarted = true;
+                startTimer();
+            }
+
             selectedAnswer = false;
-            Toast.makeText(this, R.string.selected_false, Toast.LENGTH_SHORT).show();
+
+            // Show if the answer is correct or wrong
+            if (selectedAnswer.equals(tenQuestions[currentQuestion].getCorrectAnswer())) {
+                Toast.makeText(this,R.string.correct_toast,Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this,R.string.wrong_toast,Toast.LENGTH_SHORT).show();
+            }
         });
 
         submitBTN.setOnClickListener(v -> {
+
             if (selectedAnswer == null) {
-                Toast.makeText(this, R.string.choose_answer, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this,R.string.choose_answer,Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            if (selectedAnswer == tenQuestions[currentQuestion].getCorrectAnswer()) {
+            // Update score without showing a Toast
+            if (selectedAnswer.equals(tenQuestions[currentQuestion].getCorrectAnswer())) {
                 score++;
-                Toast.makeText(this, R.string.correct_toast, Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(this, R.string.wrong_toast, Toast.LENGTH_SHORT).show();
             }
 
-            // Move to next question
-            currentQuestion++;
+            // Collect previous answers
+            previousAnswers += (currentQuestion + 1) + ". "
+                    + tenQuestions[currentQuestion].getQuestionPrompt()
+                    + "\nYour answer: " + selectedAnswer
+                    + "\nCorrect answer: "
+                    + tenQuestions[currentQuestion].getCorrectAnswer()
+                    + "\nResult: "
+                    + (selectedAnswer.equals(tenQuestions[currentQuestion].getCorrectAnswer())
+                    ? "Correct" : "Incorrect")
+                    + "\n\n";
 
-            // Reset selected answer
+            currentQuestion++;
             selectedAnswer = null;
 
-            // If there are still questions left
             if (currentQuestion < tenQuestions.length) {
                 displayCurrentQuestion();
             } else {
-                // After question 10 go to ScoreActivity
-                Intent intent = new Intent(MainActivity.this, ScoreActivity.class);
-                intent.putExtra("SCORE_KEY", score);
-                intent.putExtra("TOTAL_KEY", tenQuestions.length);
-                startActivity(intent);
-                finish();
+                finishQuiz();
             }
-
         });
+
         HintBTN.setOnClickListener(v -> {
-            // hint code here
             String websiteUrl = tenQuestions[currentQuestion].getHintLink();
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl));
-            // Verify that there is an app available to handle the intent
+            Intent intent = new Intent(Intent.ACTION_VIEW,Uri.parse(websiteUrl));
             startActivity(intent);
         });
     }
 
     private void displayCurrentQuestion() {
-        String questionText = (currentQuestion + 1) + ". " + tenQuestions[currentQuestion].getQuestionPrompt();
+
+        String questionText = (currentQuestion + 1) + ". "
+                + tenQuestions[currentQuestion].getQuestionPrompt();
+
         questionTV.setText(questionText);
 
         if (currentQuestion == tenQuestions.length - 1) {
             submitBTN.setText(getString(R.string.btn_see_score));
         } else {
             submitBTN.setText(getString(R.string.btn_submit));
-
-
         }
     }
-}
 
+    // 15-minute timer
+    private void startTimer() {
+
+        timer = new CountDownTimer(900000, 1000) {
+
+            @Override
+            public void onTick(long millisUntilFinished) {
+
+                long totalSeconds = (millisUntilFinished + 999) / 1000;
+                long minutes = totalSeconds / 60;
+                long seconds = totalSeconds % 60;
+
+                timerTV.setText(String.format("Time: %02d:%02d", minutes, seconds));
+            }
+
+            @Override
+            public void onFinish() {
+
+                timerTV.setText("Time: 00:00");
+
+                Toast.makeText(MainActivity.this,
+                        "Time is up!", Toast.LENGTH_SHORT).show();
+
+                finishQuiz();
+            }
+
+        }.start();
+    }
+
+    // Save previous answers
+    private void saveAnswers() {
+
+        try (FileOutputStream file = openFileOutput("answers.txt", MODE_PRIVATE)) {
+
+            file.write(previousAnswers.getBytes(StandardCharsets.UTF_8));
+
+        } catch (IOException e) {
+
+            Toast.makeText(this,"Error saving answers",Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // Open ScoreActivity
+    private void finishQuiz() {
+
+        if (timer != null) {
+            timer.cancel();
+        }
+
+        saveAnswers();
+
+        Intent intent = new Intent(MainActivity.this,ScoreActivity.class);
+        intent.putExtra("SCORE_KEY",score);
+        intent.putExtra("TOTAL_KEY",tenQuestions.length);
+        startActivity(intent);
+        finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        if (timer != null) {
+            timer.cancel();
+        }
+
+        super.onDestroy();
+    }
+}
 
