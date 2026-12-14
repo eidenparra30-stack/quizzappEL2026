@@ -27,7 +27,7 @@
             android:id="@+id/timerTV"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Time: 15:00"
+            android:text="5:00"
             android:textSize="25sp"
             android:textStyle="bold"
             android:textColor="@color/yellow"
@@ -58,25 +58,38 @@
             android:text="@string/false_BTN"
             android:textSize="40sp"/>
 
+        <!-- Next Question -->
         <Button
             android:id="@+id/submitBTN"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="30dp"
-            android:text="@string/next_Q"
+            android:text="@string/nextBTN"
             android:textSize="40sp"
             android:backgroundTint="@color/black"
             android:textColor="@color/yellow"/>
 
+        <!-- Previous Question -->
+        <Button
+            android:id="@+id/previousBTN"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:text="@string/previousBTN"
+            android:textSize="30sp"
+            android:backgroundTint="@color/black"
+            android:textColor="@color/yellow"/>
+
+        <!-- Hint -->
         <Button
             android:id="@+id/hintBTN"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="HINT"
+            android:text="@string/hintBTN"
             android:textSize="30sp"
             android:backgroundTint="@color/black"
             android:textColor="@color/yellow"
-            android:layout_marginTop="40dp"/>
+            android:layout_marginTop="15dp"/>
 
     </LinearLayout>
 

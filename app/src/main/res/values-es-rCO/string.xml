@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <string name="app_name">QuizzappEL</string>
     <string name="prompt_Header">Preguntas Generales</string>
     <string name="num_QHeader">PREGUNTA 1 DE 10</string>
     <string name="q_Screen">Texto de la pregunta</string>
     <string name="true_BTN">Verdadero</string>
     <string name="false_BTN">Falso</string>
-    <string name="next_Q">SIGUIENTE PREGUNTA</string>
+    <string name="nextBTN">SIGUIENTE PREGUNTA</string>
+    <string name="previousBTN">PREGUNTA ANTERIOR</string>
+    <string name="hintBTN">PISTA</string>
+    <string name="timerTV">Tiempo: 5:00</string>
     <string name="finish_BTN">TERMINAR - VER PUNTUACIÓN</string>
     <string name="quiz_title">Cuestionario</string>
     <string name="Score">Puntuación: </string>

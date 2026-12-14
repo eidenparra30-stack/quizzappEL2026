@@ -30,8 +30,10 @@ public class ScoreActivity extends AppCompatActivity {
         scoreDisplayTextView = findViewById(R.id.finalScoreTV);
         SendEmailBTN = findViewById(R.id.SendEmailBTN);
         restartbutton = findViewById(R.id.restartBTN);
+
         numQ = 0;
         score = 0;
+
         incoming = getIntent();
 
         numQ = incoming.getIntExtra("TOTAL_KEY", 0);
@@ -41,8 +43,6 @@ public class ScoreActivity extends AppCompatActivity {
 
         // add button onClick listener that will call your method
 
-
-
         SendEmailBTN.setOnClickListener(v -> {
             String[] addresses = {"eidenparra30@gmail.com"};
             String subject = "planet Quiz Score";
@@ -50,20 +50,23 @@ public class ScoreActivity extends AppCompatActivity {
 
             composeEmail(addresses, subject, body);
         });
+
         restartbutton.setOnClickListener(v -> {
             Intent intent = new Intent(ScoreActivity.this, MainActivity.class);
             startActivity(intent);
-
         });
-
     }
 
     public void composeEmail(String[] addresses, String subject, String body) {
+
         Intent intent = new Intent(Intent.ACTION_SENDTO);
-        intent.setData(Uri.parse("mailto:")); // Only email apps handle this.
+
+        intent.setData(Uri.parse("mailto:"));
+
         intent.putExtra(Intent.EXTRA_EMAIL, addresses);
         intent.putExtra(Intent.EXTRA_SUBJECT, subject);
         intent.putExtra(Intent.EXTRA_TEXT, body);
+
         startActivity(intent);
     }
 }

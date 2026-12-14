@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <string name="app_name">QuizzappEL</string>
-    <string name="prompt_Header">Music</string>
+    <string name="prompt_Header">General Questions</string>
     <string name="num_QHeader">QUESTION 1 OF 10</string>
-    <string name="q_Screen">Question text</string>
+    <string name="q_Screen">Question Text</string>
     <string name="true_BTN">True</string>
     <string name="false_BTN">False</string>
-    <string name="next_Q">NEXT QUESTION</string>
-    <string name="finish_BTN">FINISHED - VIEW SCORE</string>
-    <string name="quiz_title">Quiz Title</string>
+    <string name="nextBTN">NEXT QUESTION</string>
+    <string name="previousBTN">PREVIOUS QUESTION</string>
+    <string name="hintBTN">HINT</string>
+    <string name="timerTV">Time: 5:00</string>
+    <string name="finish_BTN">FINISH - SEE SCORE</string>
+    <string name="quiz_title">Quiz</string>
     <string name="Score">Score: </string>
     <string name="selected_true">Selected: True</string>
     <string name="selected_false">Selected: False</string>
     <string name="choose_answer">Choose an answer first</string>
     <string name="correct_toast">Correct!</string>
     <string name="wrong_toast">Wrong!</string>
-
     <!-- Music Questions -->
 
     <string name="earth">The Earth goes around the Sun.</string>

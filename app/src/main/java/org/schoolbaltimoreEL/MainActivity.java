@@ -37,7 +37,7 @@ public class MainActivity extends AppCompatActivity {
     Button falseBTN;
     Button submitBTN;
     Button HintBTN;
-
+    Button previousBTN;
     // Timer
     TextView timerTV;
     CountDownTimer timer;
@@ -70,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
         submitBTN = findViewById(R.id.submitBTN);
         HintBTN = findViewById(R.id.hintBTN);
         timerTV = findViewById(R.id.timerTV);
+        previousBTN = findViewById(R.id.previousBTN);
 
         displayCurrentQuestion();
 
@@ -122,10 +123,10 @@ public class MainActivity extends AppCompatActivity {
             // Collect previous answers
             previousAnswers += (currentQuestion + 1) + ". "
                     + tenQuestions[currentQuestion].getQuestionPrompt()
-                    + "\nYour answer: " + selectedAnswer
-                    + "\nCorrect answer: "
+                    + "Your answer: " + selectedAnswer
+                    + "Correct answer: "
                     + tenQuestions[currentQuestion].getCorrectAnswer()
-                    + "\nResult: "
+                    + "Result: "
                     + (selectedAnswer.equals(tenQuestions[currentQuestion].getCorrectAnswer())
                     ? "Correct" : "Incorrect")
                     + "\n\n";
@@ -137,6 +138,19 @@ public class MainActivity extends AppCompatActivity {
                 displayCurrentQuestion();
             } else {
                 finishQuiz();
+            }
+        });
+
+
+        previousBTN.setOnClickListener(v -> {
+
+            if (currentQuestion > 0) {
+
+                currentQuestion--;
+
+                selectedAnswer = null;
+
+                displayCurrentQuestion();
             }
         });
 
@@ -164,32 +178,29 @@ public class MainActivity extends AppCompatActivity {
     // 15-minute timer
     private void startTimer() {
 
-        timer = new CountDownTimer(900000, 1000) {
+        timer = new CountDownTimer(300000, 1000) {
 
             @Override
             public void onTick(long millisUntilFinished) {
 
-                long totalSeconds = (millisUntilFinished + 999) / 1000;
-                long minutes = totalSeconds / 60;
-                long seconds = totalSeconds % 60;
+                long minutes = millisUntilFinished / 60000;
+                long seconds = (millisUntilFinished % 60000) / 1000;
 
-                timerTV.setText(String.format("Time: %02d:%02d", minutes, seconds));
+                timerTV.setText(
+                        String.format("%02d:%02d", minutes, seconds)
+                );
             }
 
             @Override
             public void onFinish() {
 
-                timerTV.setText("Time: 00:00");
-
-                Toast.makeText(MainActivity.this,
-                        "Time is up!", Toast.LENGTH_SHORT).show();
-
-                finishQuiz();
+                timerTV.setText("00:00");
             }
+        };
 
-        }.start();
+        timer.start();{
+        }
     }
-
     // Save previous answers
     private void saveAnswers() {
 

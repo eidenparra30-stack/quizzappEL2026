@@ -23,7 +23,6 @@ public class Question {
         questionPrompt = newquestionPrompt;
         correctAnswer = newcorrectAnswer;
         hintLink = newHintLink;
-
     }
 
     // getter methods
