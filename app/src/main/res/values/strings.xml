@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="welcomeTV">welcome</string>
+    <string name="yournameTV">yourname</string>
+    <string name="startBTN">start</string>
     <string name="app_name">QuizzappEL</string>
     <string name="prompt_Header">General Questions</string>
     <string name="num_QHeader">QUESTION 1 OF 10</string>
@@ -11,14 +14,15 @@
     <string name="hintBTN">HINT</string>
     <string name="timerTV">Time: 5:00</string>
     <string name="finish_BTN">FINISH - SEE SCORE</string>
-    <string name="quiz_title">Quiz</string>
+    <string name="quiz_title">Quiz true and false</string>
     <string name="Score">Score: </string>
     <string name="selected_true">Selected: True</string>
     <string name="selected_false">Selected: False</string>
     <string name="choose_answer">Choose an answer first</string>
     <string name="correct_toast">Correct!</string>
     <string name="wrong_toast">Wrong!</string>
-    <!-- Music Questions -->
+
+
 
     <string name="earth">The Earth goes around the Sun.</string>
     <!-- true -->
@@ -51,6 +55,4 @@
     <!-- true -->
 
     <string name="btn_see_score" translatable="false">SEE SCORE</string>
-    <string name="btn_submit" translatable="false">SUBMIT</string>
-
 </resources>

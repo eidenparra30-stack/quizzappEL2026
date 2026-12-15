@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
     TextView questionTV;
     Button trueBTN;
     Button falseBTN;
-    Button submitBTN;
+    Button nextBTN;
     Button HintBTN;
     Button previousBTN;
     // Timer
@@ -67,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
         questionTV = findViewById(R.id.questionTV);
         trueBTN = findViewById(R.id.True);
         falseBTN = findViewById(R.id.False);
-        submitBTN = findViewById(R.id.submitBTN);
+        nextBTN = findViewById(R.id.nextBTN);
         HintBTN = findViewById(R.id.hintBTN);
         timerTV = findViewById(R.id.timerTV);
         previousBTN = findViewById(R.id.previousBTN);
@@ -108,7 +108,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        submitBTN.setOnClickListener(v -> {
+        nextBTN.setOnClickListener(v -> {
 
             if (selectedAnswer == null) {
                 Toast.makeText(this,R.string.choose_answer,Toast.LENGTH_SHORT).show();
@@ -169,9 +169,9 @@ public class MainActivity extends AppCompatActivity {
         questionTV.setText(questionText);
 
         if (currentQuestion == tenQuestions.length - 1) {
-            submitBTN.setText(getString(R.string.btn_see_score));
+            nextBTN.setText(getString(R.string.btn_see_score));
         } else {
-            submitBTN.setText(getString(R.string.btn_submit));
+            nextBTN.setText(getString(R.string.nextBTN));
         }
     }
 

@@ -12,7 +12,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.QuizappEL">
         <activity
-            android:name=".MainActivity"
+            android:name=".MainActivity"/>
+        <activity android:name=".ScoreActivity" />
+        <activity
+            android:name=".WelcomeActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -21,8 +24,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <activity android:name=".ScoreActivity" />
     </application>
 
 </manifest>

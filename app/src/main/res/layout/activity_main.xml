@@ -15,7 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="True or False Quiz"
+            android:text="@string/quiz_title"
             android:textSize="38sp"
             android:textStyle="bold"
             android:layout_gravity="center"
@@ -49,6 +49,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/true_BTN"
+            android:backgroundTint="@color/black"
+            android:textColor="@color/yellow"
             android:textSize="40sp"/>
 
         <Button
@@ -56,11 +58,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/false_BTN"
+            android:backgroundTint="@color/black"
+            android:textColor="@color/yellow"
             android:textSize="40sp"/>
 
         <!-- Next Question -->
         <Button
-            android:id="@+id/submitBTN"
+            android:id="@+id/nextBTN"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="30dp"
