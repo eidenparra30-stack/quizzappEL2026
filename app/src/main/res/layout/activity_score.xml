@@ -8,10 +8,21 @@
     android:padding="20dp">
 
     <TextView
+        android:id="@+id/nameTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Player"
+        android:textColor="@color/yellow"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="19dp"
+        />
+
+    <TextView
         android:id="@+id/quizzappELTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Quiz Results"
+        android:text="@string/quizzappELTV"
         android:textColor="@color/yellow"
         android:textSize="45sp"
         android:textStyle="bold" />
@@ -29,7 +40,7 @@
         android:id="@+id/restartBTN"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="RESTART QUIZ"
+        android:text="@string/restartBTN"
         android:textSize="30sp"
         android:layout_marginTop="50dp"
         android:backgroundTint="@color/yellow"
@@ -39,12 +50,21 @@
         android:id="@+id/SendEmailBTN"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Send Score to email"
-        android:textSize="20sp"
+        android:text="@string/sendEmailBTN"
+        android:textSize="26sp"
         android:layout_marginTop="20dp"
         android:backgroundTint="@color/black"
         android:textColor="@color/yellow" />
 
+    <Button
+        android:id="@+id/leaderBTN"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:text="@string/leaderBTN"
+        android:textColor="@color/yellow"
+        android:textSize="26dp"
+        android:backgroundTint="@color/black"/>
 
 
 </LinearLayout>

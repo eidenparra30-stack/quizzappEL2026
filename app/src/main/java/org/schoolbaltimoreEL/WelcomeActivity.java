@@ -1,6 +1,7 @@
 package org.schoolbaltimoreEL;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -11,6 +12,9 @@ import androidx.appcompat.app.AppCompatActivity;
 public class WelcomeActivity extends AppCompatActivity {
 
     // Declare
+    SharedPreferences myEL;
+    SharedPreferences.Editor myEditor;
+    final String spFileName = "org.schoolbaltimoreEL.quizzappEL";
     EditText nameET;
     Button startquizzBTN;
 
@@ -21,6 +25,9 @@ public class WelcomeActivity extends AppCompatActivity {
 
         nameET = findViewById(R.id.nameET);
         startquizzBTN = findViewById(R.id.startquizzBTN);
+
+        myEL = getSharedPreferences(spFileName, MODE_PRIVATE);
+        myEditor = myEL.edit();
 
         startquizzBTN.setOnClickListener(v -> {
 
@@ -36,12 +43,15 @@ public class WelcomeActivity extends AppCompatActivity {
 
             } else {
 
+
+                myEditor.putString("PLAYER_NAME", name);
+
+                myEditor.apply();
+
                 Intent intent = new Intent(
                         WelcomeActivity.this,
                         MainActivity.class
                 );
-
-                intent.putExtra("NAME_KEY", name);
 
                 startActivity(intent);
             }

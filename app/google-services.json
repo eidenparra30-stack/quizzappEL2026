@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "594435654137",
+    "project_id": "quizappel",
+    "storage_bucket": "quizappel.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:594435654137:android:2145da4c192303398fbd28",
+        "android_client_info": {
+          "package_name": "org.schoolbaltimoreEL"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJxatgFn2BNW-TWmkJsvGCpCsI_JjxOQg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

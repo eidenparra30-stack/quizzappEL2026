@@ -1,17 +1,12 @@
 package org.schoolbaltimoreEL;
 
-
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class ScoreActivity extends AppCompatActivity {
 
@@ -19,8 +14,12 @@ public class ScoreActivity extends AppCompatActivity {
     int numQ;
     int score;
     TextView scoreDisplayTextView;
+    TextView nameTV;
     Button SendEmailBTN;
     Button restartbutton;
+    SharedPreferences myEL;
+    final String spFileName = "org.schoolbaltimoreEL.quizzappEL";
+    String playerName;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,8 +27,16 @@ public class ScoreActivity extends AppCompatActivity {
         setContentView(R.layout.activity_score);
 
         scoreDisplayTextView = findViewById(R.id.finalScoreTV);
+        nameTV = findViewById(R.id.nameTV);
         SendEmailBTN = findViewById(R.id.SendEmailBTN);
         restartbutton = findViewById(R.id.restartBTN);
+
+        // Shared Preferences
+        myEL = getSharedPreferences(spFileName, MODE_PRIVATE);
+
+        playerName = myEL.getString("PLAYER_NAME", "Player");
+
+        nameTV.setText(playerName);
 
         numQ = 0;
         score = 0;
@@ -41,33 +48,57 @@ public class ScoreActivity extends AppCompatActivity {
 
         scoreDisplayTextView.setText(score + "/" + numQ);
 
-        // add button onClick listener that will call your method
-
+        // Send score by email
         SendEmailBTN.setOnClickListener(v -> {
+
             String[] addresses = {"eidenparra30@gmail.com"};
             String subject = "planet Quiz Score";
-            String body = "My score is " + score + "/" + numQ;
+
+            String body = playerName +
+                    " score is " +
+                    score + "/" + numQ;
 
             composeEmail(addresses, subject, body);
         });
 
+        // Restart quiz
         restartbutton.setOnClickListener(v -> {
-            Intent intent = new Intent(ScoreActivity.this, MainActivity.class);
+
+            Intent intent =
+                    new Intent(
+                            ScoreActivity.this,
+                            MainActivity.class
+                    );
+
             startActivity(intent);
         });
     }
 
-    public void composeEmail(String[] addresses, String subject, String body) {
+    public void composeEmail(
+            String[] addresses,
+            String subject,
+            String body) {
 
-        Intent intent = new Intent(Intent.ACTION_SENDTO);
+        Intent intent =
+                new Intent(Intent.ACTION_SENDTO);
 
         intent.setData(Uri.parse("mailto:"));
 
-        intent.putExtra(Intent.EXTRA_EMAIL, addresses);
-        intent.putExtra(Intent.EXTRA_SUBJECT, subject);
-        intent.putExtra(Intent.EXTRA_TEXT, body);
+        intent.putExtra(
+                Intent.EXTRA_EMAIL,
+                addresses
+        );
+
+        intent.putExtra(
+                Intent.EXTRA_SUBJECT,
+                subject
+        );
+
+        intent.putExtra(
+                Intent.EXTRA_TEXT,
+                body
+        );
 
         startActivity(intent);
     }
 }
-
