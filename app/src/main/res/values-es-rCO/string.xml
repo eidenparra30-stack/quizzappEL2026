@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="welcomeTV">hola, este es mi quizz sobre la tierra.</string>
+    <string name="yournameTV">escribe tu nombre</string>
+    <string name="nameET">tu nombre</string>
+    <string name="startquizzBTN">empezar quizz</string>
     <string name="app_name">QuizzappEL</string>
     <string name="prompt_Header">Preguntas Generales</string>
     <string name="num_QHeader">PREGUNTA 1 DE 10</string>
@@ -13,7 +17,7 @@
     <string name="finish_BTN">TERMINAR  VER PUNTUACIÓN</string>
     <string name="quiz_title">Cuestionario de verdad o falso</string>
     <string name="quizzappELTV">quizz resultados</string>
-    <string name="Score">Puntuación: </string>
+    <string name="score">Puntuación: </string>
     <string name="restartBTN">reintentar quizz </string>
     <string name="sendEmailBTN">enviar puntuacion a email</string>
     <string name="leaderBTN">enviar a leader board</string>

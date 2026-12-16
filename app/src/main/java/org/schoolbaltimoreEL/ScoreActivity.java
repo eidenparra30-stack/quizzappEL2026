@@ -6,7 +6,10 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
 public class ScoreActivity extends AppCompatActivity {
 
@@ -17,9 +20,13 @@ public class ScoreActivity extends AppCompatActivity {
     TextView nameTV;
     Button SendEmailBTN;
     Button restartbutton;
+    Button leaderBTN;
     SharedPreferences myEL;
     final String spFileName = "org.schoolbaltimoreEL.quizzappEL";
     String playerName;
+    FirebaseDatabase database;
+    DatabaseReference myRef;
+    HighScoreEntry highScore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,8 +35,10 @@ public class ScoreActivity extends AppCompatActivity {
 
         scoreDisplayTextView = findViewById(R.id.finalScoreTV);
         nameTV = findViewById(R.id.nameTV);
+
         SendEmailBTN = findViewById(R.id.SendEmailBTN);
         restartbutton = findViewById(R.id.restartBTN);
+        leaderBTN = findViewById(R.id.leaderBTN);
 
         // Shared Preferences
         myEL = getSharedPreferences(spFileName, MODE_PRIVATE);
@@ -46,7 +55,10 @@ public class ScoreActivity extends AppCompatActivity {
         numQ = incoming.getIntExtra("TOTAL_KEY", 0);
         score = incoming.getIntExtra("SCORE_KEY", 0);
 
-        scoreDisplayTextView.setText(score + "/" + numQ);
+        scoreDisplayTextView.setText(
+                getString(R.string.score) + score + "/" + numQ
+        );
+
 
         // Send score by email
         SendEmailBTN.setOnClickListener(v -> {
@@ -61,6 +73,19 @@ public class ScoreActivity extends AppCompatActivity {
             composeEmail(addresses, subject, body);
         });
 
+
+        leaderBTN.setOnClickListener(v -> {
+
+            database = FirebaseDatabase.getInstance();
+
+            highScore = new HighScoreEntry(score, playerName);
+
+            myRef = database.getReference("highScore");
+
+            myRef.push().setValue(highScore);
+        });
+
+
         // Restart quiz
         restartbutton.setOnClickListener(v -> {
 
@@ -73,6 +98,7 @@ public class ScoreActivity extends AppCompatActivity {
             startActivity(intent);
         });
     }
+
 
     public void composeEmail(
             String[] addresses,

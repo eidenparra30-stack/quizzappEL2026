@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="welcomeTV">Hello, Welcome to earth My Quiz App!</string>
-    <string name="yournameTV">General Questions</string>
-    <string name="nameET">QUESTION 1 OF 10</string>
-    <string name="startquizzBTN">Question Text</string>
+    <string name="yournameTV">type your name</string>
+    <string name="nameET">your name</string>
+    <string name="startquizzBTN">start quizz</string>
     <string name="app_name">QuizzappEL</string>
     <string name="prompt_Header">General Questions</string>
     <string name="num_QHeader">QUESTION 1 OF 10</string>
@@ -17,7 +17,7 @@
     <string name="finish_BTN">FINISH - SEE SCORE</string>
     <string name="quiz_title">Quiz true and false</string>
     <string name="quizzappELTV">quizz results</string>
-    <string name="Score">Score: </string>
+    <string name="score">Score: </string>
     <string name="restartBTN">RESTART QUIZZ</string>
     <string name="sendEmailBTN">Send Score to email</string>
     <string name="leaderBTN">send to leader board</string>
@@ -26,7 +26,6 @@
     <string name="choose_answer">Choose an answer first</string>
     <string name="correct_toast">Correct!</string>
     <string name="wrong_toast">Wrong!</string>
-
 
 
     <string name="earth">The Earth goes around the Sun.</string>
